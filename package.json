@@ -1,0 +1,28 @@
+{
+  "name": "switchboard-iot-messaging-lab",
+  "version": "1.0.0",
+  "description": "Browser-based visual lab for MQTT, AMQP, STOMP and CoAP messaging behaviour.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --test",
+    "serve": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mqtt",
+    "amqp",
+    "stomp",
+    "coap",
+    "iot",
+    "messaging",
+    "pubsub",
+    "protocols",
+    "visualization"
+  ],
+  "license": "MIT",
+  "author": "HAMAILI Ahmed-Imad"
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="450" viewBox="0 0 1050 450">
+<rect width="1050" height="450" fill="#0c1016"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#22d3ee"/></marker><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#dbe3ee}.title{font-size:28px;font-weight:700}.muted{fill:#8da0b7;font-size:16px}.lane{stroke:#314155;stroke-width:2}.pkt{stroke:#22d3ee;stroke-width:3;marker-end:url(#arrow)}.ack{stroke:#34d399;stroke-width:3;marker-end:url(#arrow)}.label{font-size:16px;font-weight:600}.mono{font-family:Consolas,monospace;font-size:15px}</style></defs>
+<text x="45" y="45" class="title">MQTT QoS packet flow</text><text x="45" y="75" class="muted">The same publish becomes a different packet sequence depending on QoS level</text>
+<text x="130" y="125" class="label">Publisher</text><text x="790" y="125" class="label">Broker</text>
+<line x1="190" y1="145" x2="190" y2="405" class="lane"/><line x1="840" y1="145" x2="840" y2="405" class="lane"/>
+<text x="55" y="180" class="label">QoS 0</text><path d="M190 175 L840 175" class="pkt"/><text x="465" y="166" class="mono">PUBLISH</text>
+<text x="55" y="250" class="label">QoS 1</text><path d="M190 235 L840 235" class="pkt"/><text x="465" y="226" class="mono">PUBLISH</text><path d="M840 270 L190 270" class="ack"/><text x="475" y="292" class="mono">PUBACK</text>
+<text x="55" y="335" class="label">QoS 2</text><path d="M190 325 L840 325" class="pkt"/><text x="465" y="316" class="mono">PUBLISH</text><path d="M840 350 L190 350" class="ack"/><text x="475" y="372" class="mono">PUBREC</text><path d="M190 380 L840 380" class="pkt"/><text x="465" y="371" class="mono">PUBREL</text><path d="M840 405 L190 405" class="ack"/><text x="475" y="427" class="mono">PUBCOMP</text>
+</svg>

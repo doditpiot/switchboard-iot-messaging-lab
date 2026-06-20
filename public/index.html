@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Switchboard - Author: HAMAILI Ahmed-Imad -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Switchboard — IoT messaging, visualised</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>Switchboard</h1>
+        <p>IoT messaging protocols, taken apart and animated</p>
+      </div>
+    </div>
+    <nav class="modes" aria-label="view">
+      <button id="mode-lesson" class="mode active">Lesson</button>
+      <button id="mode-sandbox" class="mode">Sandbox</button>
+    </nav>
+  </header>
+
+  <!-- ======================= LESSON ======================= -->
+  <main id="lesson-view" class="lesson">
+    <aside class="rail">
+      <div class="rail-head">The course</div>
+      <nav id="chapter-list" class="chapter-list" aria-label="chapters"></nav>
+    </aside>
+
+    <section class="stage-pane">
+      <div class="stage-bar">
+        <div class="stage-heading">
+          <span id="stage-eyebrow" class="eyebrow">—</span>
+          <h2 id="chapter-title">—</h2>
+        </div>
+        <div class="controls">
+          <button id="btn-prev" class="ctl" aria-label="previous chapter">Prev</button>
+          <button id="btn-replay" class="ctl">Replay</button>
+          <button id="btn-next" class="ctl next">Next</button>
+          <span id="progress" class="progress">01 / 09</span>
+        </div>
+      </div>
+      <div class="progress-track"><span id="progress-bar" class="progress-bar"></span></div>
+
+      <div class="stage-frame">
+        <svg id="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="animated protocol diagram"></svg>
+      </div>
+
+      <div class="narration">
+        <p id="caption" class="caption"></p>
+        <div id="notes" class="notes" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= SANDBOX ======================= -->
+  <main id="sandbox-view" class="sandbox hidden">
+    <nav class="proto-tabs" aria-label="protocol">
+      <button id="tab-mqtt"  class="proto-tab active" data-proto="mqtt"><span class="dot mqtt"></span>MQTT</button>
+      <button id="tab-amqp"  class="proto-tab" data-proto="amqp"><span class="dot amqp"></span>AMQP</button>
+      <button id="tab-stomp" class="proto-tab" data-proto="stomp"><span class="dot stomp"></span>STOMP</button>
+      <button id="tab-coap"  class="proto-tab" data-proto="coap"><span class="dot coap"></span>CoAP</button>
+    </nav>
+
+    <div class="sb-panels">
+      <!-- MQTT -->
+      <div id="sb-mqtt" class="sb-panel">
+        <p class="sb-hint">Add a subscriber with a topic filter (<code>home/+/temperature</code>, <code>home/kitchen/#</code>), then publish a topic and watch which subscribers match.</p>
+        <div class="sb-row">
+          <label class="field"><span>Subscriber filter</span><input id="mq-filter" value="home/+/temperature" /></label>
+          <button id="mq-add">Add subscriber</button>
+        </div>
+        <div class="sb-row">
+          <label class="field"><span>Publish topic</span><input id="mq-topic" value="home/kitchen/temperature" /></label>
+          <label class="field narrow"><span>Value</span><input id="mq-value" value="21" /></label>
+          <button id="mq-pub" class="accent">Publish</button>
+          <button id="mq-reset" class="ghost">Reset</button>
+        </div>
+      </div>
+
+      <!-- AMQP -->
+      <div id="sb-amqp" class="sb-panel hidden">
+        <p class="sb-hint">Bind a queue to a routing pattern (<code>home.kitchen.*</code>, <code>home.#.temperature</code>), publish a routing key to fill the queues, then deliver to drain them. Note: AMQP wildcards use dots, <code>*</code> = one word, <code>#</code> = zero or more.</p>
+        <div class="sb-row">
+          <label class="field"><span>Queue</span><input id="am-queue" value="kitchen-q" /></label>
+          <label class="field"><span>Binding key</span><input id="am-key" value="home.kitchen.*" /></label>
+          <button id="am-bind">Bind queue</button>
+        </div>
+        <div class="sb-row">
+          <label class="field"><span>Publish routing key</span><input id="am-rkey" value="home.kitchen.temperature" /></label>
+          <label class="field narrow"><span>Value</span><input id="am-value" value="30" /></label>
+          <button id="am-pub" class="accent">Publish</button>
+          <button id="am-deliver">Deliver</button>
+          <button id="am-reset" class="ghost">Reset</button>
+        </div>
+      </div>
+
+      <!-- STOMP -->
+      <div id="sb-stomp" class="sb-panel hidden">
+        <p class="sb-hint">Add subscribers to a destination (<code>/queue/test</code>, <code>/topic/news</code>), then send to a destination and watch who receives it. Subscribers only get messages on their exact destination.</p>
+        <div class="sb-row">
+          <label class="field"><span>Subscriber destination</span><input id="st-sub" value="/queue/test" /></label>
+          <button id="st-add">Add subscriber</button>
+        </div>
+        <div class="sb-row">
+          <label class="field"><span>Send to</span><input id="st-dest" value="/queue/test" /></label>
+          <label class="field narrow"><span>Body</span><input id="st-body" value="hello" /></label>
+          <button id="st-send" class="accent">Send</button>
+          <button id="st-reset" class="ghost">Reset</button>
+        </div>
+      </div>
+
+      <!-- CoAP -->
+      <div id="sb-coap" class="sb-panel hidden">
+        <p class="sb-hint">Send a request to the gateway. A confirmable message is acknowledged; a non-confirmable one is not. Tick "lose first packet" to watch a confirmable message time out and retransmit.</p>
+        <div class="sb-row">
+          <label class="field"><span>Path</span><input id="co-path" value="/temperature" /></label>
+          <label class="field narrow"><span>Value</span><input id="co-value" value="30" /></label>
+          <label class="field narrow"><span>Type</span>
+            <select id="co-type"><option value="CON">CON</option><option value="NON">NON</option></select>
+          </label>
+          <label class="check"><input type="checkbox" id="co-drop" /><span>lose first packet</span></label>
+          <button id="co-send" class="accent">Send</button>
+          <button id="co-reset" class="ghost">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-frame">
+      <svg id="sb-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="sandbox diagram"></svg>
+    </div>
+    <p id="sb-caption" class="caption sb"></p>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+Switchboard test summary
+
+Command:
+  npm test
+
+Result:
+  24 tests passed
+
+Covered logic:
+  - MQTT topic matching
+  - MQTT retained messages
+  - MQTT QoS packet events
+  - AMQP direct, topic and fanout routing
+  - AMQP queue storage
+  - STOMP subscriptions and transactions
+  - CoAP acknowledgements and retransmission
+  - MQTT/STOMP address mapping

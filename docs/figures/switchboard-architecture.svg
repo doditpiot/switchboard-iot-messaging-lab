@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <rect width="1100" height="520" fill="#0c1016"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#22d3ee"/>
+    </marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#dbe3ee}
+      .muted{fill:#8da0b7;font-size:18px}.title{font-size:30px;font-weight:700}.box{fill:#151b25;stroke:#314155;stroke-width:2;rx:16}.small{font-size:16px}.head{font-size:21px;font-weight:700}.line{stroke:#22d3ee;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="50" y="50" class="title">Switchboard architecture</text>
+  <text x="50" y="80" class="muted">Static web app, protocol engines and SVG animation layer</text>
+
+  <rect x="70" y="140" width="230" height="130" class="box"/>
+  <text x="105" y="182" class="head">Browser UI</text>
+  <text x="105" y="214" class="small">Lesson mode</text>
+  <text x="105" y="242" class="small">Sandbox mode</text>
+
+  <rect x="430" y="95" width="260" height="220" class="box"/>
+  <text x="470" y="137" class="head">Protocol engines</text>
+  <text x="470" y="172" class="small">MQTT broker model</text>
+  <text x="470" y="200" class="small">AMQP exchange / queue</text>
+  <text x="470" y="228" class="small">STOMP frame routing</text>
+  <text x="470" y="256" class="small">CoAP ACK / retry</text>
+  <text x="470" y="284" class="small">Address bridge helpers</text>
+
+  <rect x="800" y="140" width="230" height="130" class="box"/>
+  <text x="842" y="182" class="head">SVG stage</text>
+  <text x="842" y="214" class="small">Nodes</text>
+  <text x="842" y="242" class="small">Edges + packets</text>
+
+  <rect x="430" y="365" width="260" height="90" class="box"/>
+  <text x="465" y="407" class="head">Node test runner</text>
+  <text x="465" y="437" class="small">24 protocol tests</text>
+
+  <path d="M300 205 C355 205 370 205 430 205" class="line"/>
+  <path d="M690 205 C745 205 760 205 800 205" class="line"/>
+  <path d="M560 315 L560 365" class="line"/>
+</svg>
